@@ -39,7 +39,7 @@ function showMap() {
   let h = '', path = '';
   for (let e = 0; e < eps; e++) {
     const A = ACTS[e % 20], rp = e / 20 | 0; h += `<div class="ep" style="bottom:${e ? 60 + e * EH : 0}px;height:${e ? EH : EH + 60}px;background:linear-gradient(${A.top},${A.low})"><h2 role="button" tabindex="0" data-e="${e}">${ROM[e % 20]}. ${A.title}${rp ? ` (replica ${rp + 1})` : ''}</h2></div>`;
-    for (let k = 1; k <= P; k++) { const n = e * P + k, [x, y] = pos(n); h += `<img class="deco" alt="" src="${icon(sceneOf(n).lead)}" style="left:${x > w / 2 ? Math.max(8, x * .32 - 30) : Math.min(w - 74, x + (w - x) * .62 - 30)}px;top:${y - 34}px">`; }
+    for (let k = 1; k <= P; k++) { const n = e * P + k, [x, y] = pos(n); { const o = sceneOf(n).lead; h += `<img class="deco" alt="" draggable="false" data-o="${o}" src="${icon(o)}" style="left:${x > w / 2 ? Math.max(8, x * .32 - 30) : Math.min(w - 74, x + (w - x) * .62 - 30)}px;top:${y - 34}px">`; } }
   }
   for (let n = 1; n <= eps * P; n++) { const [x, y] = pos(n); if (n === 1) path = `M${x} ${y}`; else { const [a, b] = pos(n - 1); path += `C${a} ${b - 45} ${x} ${y + 45} ${x} ${y}`; } }
   h += `<svg><path d="${path}" fill="none" stroke="rgba(40,20,70,.35)" stroke-width="19"/><path d="${path}" fill="none" stroke="#fff6e0" stroke-width="13"/></svg>`;
@@ -49,13 +49,27 @@ function showMap() {
   }
   { const [x, y] = pos(S.max); h += `<img id="me" alt="" src="${icon('nut')}" style="left:${x > w / 2 ? x - 106 : x + 30}px;top:${y - 40}px">`; }
   const L = $('#land'); L.style.height = H + 'px'; L.innerHTML = h;
-  L.onclick = e => { const t = e.target.closest('h2'); if (t && +t.dataset.e * 15 < S.max) { Snd.fx('tap'); return racconta(+t.dataset.e, hide); } const b = e.target.closest('.node'); if (b) { Snd.fx('tap'); intro(+b.dataset.n); } };
+  L.onclick = e => { const o = e.target.closest('.deco, #me'); if (o) return anima(o);
+    const t = e.target.closest('h2'); if (t && +t.dataset.e * 15 < S.max) { Snd.fx('tap'); return racconta(+t.dataset.e, hide); } const b = e.target.closest('.node'); if (b) { Snd.fx('tap'); intro(+b.dataset.n); } };
   $('#scroll').scrollTop = pos(S.max)[1] - $('#scroll').clientHeight * .55;
   Snd.play({ k: 'confetto', seed: 0 });
   $('#total').textContent = '★ ' + Object.values(S.lv).reduce((a, b) => a + b.s, 0);
   $('#bPlay').textContent = 'Livello ' + S.max; $('#bWheel').classList.toggle('on', S.day !== today());
 }
 $('#bPlay').onclick = () => intro(S.max);
+
+// Gli oggetti della mappa rispondono al tocco: ognuno ha sempre la stessa mossa
+const MOSSE = {
+  dondola: [{ transform: 'rotate(0)' }, { transform: 'rotate(22deg)' }, { transform: 'rotate(-18deg)' }, { transform: 'rotate(11deg)' }, { transform: 'rotate(-5deg)' }, { transform: 'rotate(0)' }],
+  salta: [{ transform: 'none' }, { transform: 'scale(1.18,.8) translateY(6px)' }, { transform: 'scale(.9,1.14) translateY(-24px)' }, { transform: 'scale(1.1,.9)' }, { transform: 'none' }],
+  gira: [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(180deg) scale(1.25)' }, { transform: 'rotate(360deg) scale(1)' }],
+  trema: [{ transform: 'none' }, { transform: 'translateX(-7px) rotate(-7deg)' }, { transform: 'translateX(7px) rotate(7deg)' }, { transform: 'translateX(-5px) rotate(-4deg)' }, { transform: 'translateX(5px) rotate(4deg)' }, { transform: 'none' }],
+};
+function anima(o) {
+  if (o.getAnimations().length) return; const k = Object.keys(MOSSE), h = [...(o.dataset.o || '')].reduce((a, c) => a + c.charCodeAt(0), 0);
+  o.style.transformOrigin = '50% 50%'; const m = o.id === 'me' ? 'salta' : k[h % k.length]; if (m === 'dondola') o.style.transformOrigin = '50% 0';
+  o.animate(MOSSE[m], { duration: 650, easing: 'ease-in-out' }); if (o.id === 'me') Snd.fx('crack'); else Snd.fx('pop', h % 8); buzz(8);
+}
 
 function intro(n) {
   const lv = Levels.get(n), r = S.lv[n], sel = new Set();

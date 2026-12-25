@@ -30,7 +30,7 @@ h1{font-size:23px;font-weight:800;flex:1;color:var(--red);line-height:1;padding-
 .node.lock{background:#c9c3d6;color:#4f4860;cursor:default}
 .node.now{background:var(--red);color:#fff;width:64px;height:64px;margin:-32px}
 .node small{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:14px;line-height:1;padding:2px 6px 1px;border-radius:9px;background:var(--ink);color:var(--gold);white-space:nowrap}
-.deco{position:absolute;pointer-events:none}
+.deco{position:absolute;cursor:pointer}#land svg{pointer-events:none}
 #game{background:#24305c}
 #hud{display:flex;align-items:center;gap:8px;padding:10px 10px 6px}
 #goals{flex:1;display:flex;justify-content:center;gap:6px;background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:4px 6px;min-height:62px;align-items:center}
@@ -97,7 +97,7 @@ textarea{width:100%;height:84px;font:13px monospace;border:2.5px solid var(--lin
 #air i:nth-child(1){left:37%;margin-top:23px;animation-delay:-1.7s}#air i:nth-child(2){left:74%;margin-top:46px;animation-delay:-3.4s}#air i:nth-child(3){left:11%;margin-top:69px;animation-delay:-5.1s}#air i:nth-child(4){left:48%;margin-top:92px;animation-delay:-6.8s}#air i:nth-child(5){left:85%;margin-top:5px;animation-delay:-8.5s}#air i:nth-child(6){left:22%;margin-top:28px;animation-delay:-1.2s}#air i:nth-child(7){left:59%;margin-top:51px;animation-delay:-2.9s}#air i:nth-child(8){left:96%;margin-top:74px;animation-delay:-4.6s}#air i:nth-child(9){left:33%;margin-top:97px;animation-delay:-6.3s}#air i:nth-child(10){left:70%;margin-top:10px;animation-delay:-8.0s}#air i:nth-child(11){left:7%;margin-top:33px;animation-delay:-0.7s}#air i:nth-child(12){left:44%;margin-top:56px;animation-delay:-2.4s}#air i:nth-child(13){left:81%;margin-top:79px;animation-delay:-4.1s}#air i:nth-child(14){left:18%;margin-top:102px;animation-delay:-5.8s}#air i:nth-child(15){left:55%;margin-top:15px;animation-delay:-7.5s}#air i:nth-child(16){left:92%;margin-top:38px;animation-delay:-0.2s}
 @media (prefers-reduced-motion:reduce){#air{display:none}}
 #cast{position:absolute;left:0;top:0;width:100%;pointer-events:none}
-#me{position:absolute;width:76px;height:76px;z-index:2;pointer-events:none}
+#me{position:absolute;width:76px;height:76px;z-index:2;cursor:pointer}
 .ep h2{cursor:pointer}.face{width:104px;height:104px;margin:-6px auto 4px;display:block}
 #open{position:absolute;inset:0;z-index:20;overflow:hidden;display:flex;flex-direction:column;align-items:center;transition:opacity .4s}
 #open.via{opacity:0;pointer-events:none}#open canvas{position:absolute;inset:0;width:100%;height:100%}
