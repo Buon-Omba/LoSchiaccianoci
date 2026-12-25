@@ -1,11 +1,11 @@
 /* Suoni e musiche sintetizzati al volo: nessun file audio.
 
-   VOLUME DISCRETO. Tutto passa da: compressore -> passa-basso -> taglio netto a ±1 -> master.
-   Il master ha un tetto: a volume di sistema massimo l'uscita non supera mai CAP (-40 dB sotto
+   VOLUME LIMITATO. Tutto passa da: compressore -> passa-basso -> taglio netto a ±1 -> master.
+   Il master ha un tetto: a volume di sistema massimo l'uscita non supera mai CAP (-30 dB sotto
    il fondo scala). Su Android il guscio comunica quanti dB toglie il volume di sistema: se il
    telefono è basso il gioco recupera, se è al massimo si abbassa. Il risultato all'altoparlante
    resta circa costante. Il giocatore può solo scendere sotto il tetto, mai superarlo. */
-const CAP = 0.01;
+const CAP = 0.0316;
 const Snd = {
   ctx: null, on: true, music: true, timer: 0, level: 1, sysDb: 0, tune: null,
   chain(c, to) {

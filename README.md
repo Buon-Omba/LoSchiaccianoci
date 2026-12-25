@@ -28,15 +28,15 @@ Carica la cartella in un repository GitHub: il workflow `APK` produce il file ne
 
 `$ANDROID_HOME/build-tools/35.0.0/aapt2 dump permissions app-debug.apk` non deve elencare permessi.
 
-## Volume discreto
+## Volume
 
-Il gioco non supera mai -40 dB rispetto al fondo scala quando il telefono è al massimo (`CAP` in `sound.js`). Da Android 9 legge il volume di sistema e compensa, quindi il livello all'altoparlante resta circa costante. Nelle impostazioni si può solo abbassare. Se sul tuo telefono è troppo forte o troppo piano, cambia `CAP`: 0.007 toglie 3 dB, 0.014 ne aggiunge 3.
+Il gioco non supera mai -30 dB rispetto al fondo scala quando il telefono è al massimo (`CAP` in `sound.js`). Da Android 9 legge il volume di sistema e compensa, quindi il livello all'altoparlante resta circa costante. Nelle impostazioni si può solo abbassare.
 
 ## Fonti
 
 Racconto di E.T.A. Hoffmann (1816) e balletto di P.I. Čajkovskij (1892), di pubblico dominio. Il tema della Fata Confetto è di Čajkovskij; le altre musiche e i livelli sono originali.
 
-Strumenti musicali: VSCO 2 Community Edition e VCSL (CC0); celesta di stamperadam dalla Sonatina Symphonic Orchestra di Mattias Westlund (CC Sampling Plus 1.0, vieta l'uso in pubblicità). Licenze in `third_party/campioni`.
+Strumenti musicali: VSCO 2 Community Edition e VCSL (CC0); celesta registrata da stamperadam su Freesound (CC0, https://freesound.org/people/stamperadam/packs/6166/). Licenze in `third_party/campioni`.
 
 Dolci del tabellone: "candy pack 1" di lumimae da OpenGameArt, CC0 (`third_party/yaycandies/LICENSE`), preparati da `tools/pezzi.py`.
 

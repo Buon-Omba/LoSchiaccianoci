@@ -7,7 +7,7 @@ Rispondi in italiano. L'utente usa una distro basata su Arch (CachyOS): dai i co
 - Meccaniche complete da match-3, senza tracking, pubblicità, acquisti, account o permessi Android.
 - Gioco originale: niente nomi, personaggi, grafica o livelli di Candy Crush, Wonka o adattamenti moderni (Disney, Barbie).
 - Lo Schiaccianoci deve essere palese: personaggi in scena, sipario, storia, un'ambientazione diversa per ogni livello.
-- Volume discreto: col telefono al massimo deve sentirlo il giocatore ma non chi è vicino. Non alzare `CAP` in sound.js senza chiederlo.
+- Volume limitato: tetto a -30 dB (`CAP = 0.0316`, scelto il 2026-12-25). Non alzare `CAP` in sound.js senza chiederlo. In gioco la voce si chiama solo "Volume", senza spiegazioni.
 - Gli sprite disegnati a mano in codice non gli piacevano: usare solo sprite con licenza libera. In prova dal 2026-12-25: dolci del tabellone da OpenGameArt (`pezzi.js`, generato da `tools/pezzi.py`), il resto Fluent Emoji 3D.
 
 ## Struttura
@@ -28,4 +28,4 @@ Tutto il gioco è in `app/src/main/assets`, JS senza dipendenze né build:
 - Il tema della Fata Confetto è trascritto a memoria: da controllare a orecchio.
 
 ## Prossimi passi
-1. Tarare `CAP` a orecchio sul telefono. 2. Scegliere il nome (proposte: Crac!, Mezzanotte a Confiturenburg, La Notte di Marie).
+1. Sentire a orecchio sul telefono il tetto a -30 dB. 2. Scegliere il nome (proposte: Crac!, Mezzanotte a Confiturenburg, La Notte di Marie).

@@ -74,6 +74,13 @@ function racconta(e, next) { // il narratore: una pagina per ogni quadro
   const a = e % 20; sheet(`<canvas id="thumb" width="680" height="360"></canvas><p class="act">Quadro ${ROM[a]}</p><h2>${ACTS[a].title}</h2><p>${STORIA[a]}</p><div class="col"><button class="big" data-a="x">Avanti</button></div>`, { x: next }, next);
   const g = $('#thumb').getContext('2d'), sc = sceneOf(a * 15 + 1); paintScene(g, sc, 680, 360, 320, 8); drawCast(g, sc, 680, 320, 310, 0);
 }
+function marchio(poi) { // il logo di Buon-Omba Games: un tocco lo salta. L'audio passa dal limitatore, come tutto il resto
+  const v = document.createElement('div'); v.id = 'marchio'; v.innerHTML = '<video src="marchio.mp4" muted playsinline autoplay></video>'; $('#app').append(v);
+  let fine = false, nota = null; const k = v.querySelector('video');
+  const via = () => { if (fine) return; fine = true; clearTimeout(t); if (nota) nota.stop(); v.remove(); poi(); }, t = setTimeout(via, 15000);
+  v.onclick = via; k.onended = k.onerror = via; k.play().catch(via);
+  if (Snd.on || Snd.music) { Snd.init(); if (Snd.ctx) Snd.leggi('marchio').then(b => { if (fine) return; nota = Snd.ctx.createBufferSource(); nota.buffer = b; nota.connect(Snd.tetto); nota.start(0, Math.min(k.currentTime, b.duration)); }).catch(() => {}); }
+}
 function sipario() { // schermata d'apertura
   const v = document.createElement('div'); v.id = 'open'; v.innerHTML = '<canvas></canvas><div class="tl"><b>Lo Schiaccianoci</b><span>e il Regno dei Dolci</span></div><button class="big">Si apra il sipario</button><small>Dal racconto di E.T.A. Hoffmann e dal balletto di P.I. Čajkovskij</small><i class="cu"></i><i class="cu dx"></i>'; $('#app').append(v);
   const c = v.querySelector('canvas'), w = v.clientWidth, h = v.clientHeight, D = Math.min(2, devicePixelRatio || 1), g = c.getContext('2d'); c.width = w * D; c.height = h * D; g.scale(D, D);
@@ -281,7 +288,7 @@ function defeat() {
 }
 
 // ---------- pausa, impostazioni, almanacco, ruota ----------
-const opts = () => [['fx', 'Effetti sonori'], ['music', 'Musica'], ['buzz', 'Vibrazione']].map(([k, t]) => `<button class="opt" role="switch" aria-checked="${S.opt[k]}" data-a="o" data-k="${k}">${t}<u></u></button>`).join('') + `<label class="vol">Volume discreto<input id="vol" type="range" min="0.3" max="1" step="0.05" value="${S.opt.vol}"></label><p class="hint">Si sente solo da vicino, anche col telefono al massimo. Per tarare: allontanati di un passo e abbassa finché non lo senti più.</p>`;
+const opts = () => [['fx', 'Effetti sonori'], ['music', 'Musica'], ['buzz', 'Vibrazione']].map(([k, t]) => `<button class="opt" role="switch" aria-checked="${S.opt[k]}" data-a="o" data-k="${k}">${t}<u></u></button>`).join('') + `<label class="vol">Volume<input id="vol" type="range" min="0.3" max="1" step="0.05" value="${S.opt.vol}"></label>`;
 document.addEventListener('input', e => { if (e.target.id !== 'vol') return; S.opt.vol = Snd.level = Math.max(0, Math.min(1, +e.target.value || 0)); Snd.system(); save(); });
 document.addEventListener('change', e => { if (e.target.id === 'vol') Snd.fx('make'); });
 const flip = b => { const k = b.dataset.k; S.opt[k] = !S.opt[k]; b.setAttribute('aria-checked', S.opt[k]); Snd.on = S.opt.fx; Snd.music = S.opt.music; Snd.play(); save(); };
@@ -317,4 +324,4 @@ $('#bWheel').onclick = () => {
 };
 // Tasto Indietro di Android: true = gestito qui
 window.onBack = () => { if ($('#open')) return false; if (!$('#veil').hidden) { if (onClose) onClose(); return true; } if (G) { pause(); return true; } return false; };
-caricaSprite().then(() => { $('#bWheel').innerHTML = `<img alt="" width="34" src="${icon('0/p')}">`; showMap(); sipario(); requestAnimationFrame(frame); if (document.fonts) document.fonts.ready.then(() => { if (!G && $('#veil').hidden) showMap(); }); });
+caricaSprite().then(() => { $('#bWheel').innerHTML = `<img alt="" width="34" src="${icon('0/p')}">`; showMap(); marchio(sipario); requestAnimationFrame(frame); if (document.fonts) document.fonts.ready.then(() => { if (!G && $('#veil').hidden) showMap(); }); });
