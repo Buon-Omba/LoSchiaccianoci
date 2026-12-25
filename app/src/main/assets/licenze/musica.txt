@@ -1,0 +1,5 @@
+Brani eseguiti con strumenti campionati:
+- VSCO 2 Community Edition (https://github.com/sgossner/VSCO-2-CE): CC0 1.0
+- Versilian Community Sample Library (VCSL): CC0 1.0
+- Celesta: campioni di stamperadam, dalla Sonatina Symphonic Orchestra di Mattias Westlund,
+  Creative Commons Sampling Plus 1.0 (https://creativecommons.org/licenses/sampling+/1.0/)

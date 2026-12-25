@@ -34,7 +34,9 @@ Il gioco non supera mai -40 dB rispetto al fondo scala quando il telefono è al 
 
 ## Fonti
 
-Racconto di E.T.A. Hoffmann (1816) e balletto di P.I. Čajkovskij (1892), di pubblico dominio. Il tema della Fata Confetto è risintetizzato; le altre musiche e i livelli sono originali.
+Racconto di E.T.A. Hoffmann (1816) e balletto di P.I. Čajkovskij (1892), di pubblico dominio. Il tema della Fata Confetto è di Čajkovskij; le altre musiche e i livelli sono originali.
+
+Strumenti musicali: VSCO 2 Community Edition e VCSL (CC0); celesta di stamperadam dalla Sonatina Symphonic Orchestra di Mattias Westlund (CC Sampling Plus 1.0, vieta l'uso in pubblicità). Licenze in `third_party/campioni`.
 
 Dolci del tabellone: "candy pack 1" di lumimae da OpenGameArt, CC0 (`third_party/yaycandies/LICENSE`), preparati da `tools/pezzi.py`.
 
@@ -44,6 +46,7 @@ Personaggi, ostacoli e scene: Fluent Emoji di Microsoft, licenza MIT (`third_par
 
 Tutto il gioco è in `app/src/main/assets`: `engine.js` (regole), `levels.js` (generatore), `tuned.js` (bilanciamento), `scenes.js` (20 quadri, 300 ambientazioni), `sprites.js` (immagini), `art.js` (pezzi e ostacoli), `sound.js` (audio), `ui.js` (schermate e animazioni). Si apre anche con un browser da `index.html`.
 
+- `tools/musica`: genera i brani di `assets/musica` (richiede `sfizz_render`, numpy, ffmpeg, opusenc e le librerie in `~/.cache/schiaccianoci-campioni`)
 - `node tools/test.js`: 400 partite con controllo delle regole
 - `node tools/tune.js 300 > app/src/main/assets/tuned.js`: ricalcola mosse e stelle
 
