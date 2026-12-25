@@ -1,8 +1,8 @@
 # Schiaccianoci Match 3
 
 <p align="center">
-  <a href="https://github.com/Buon-Omba/SchiaccianociMatch3/releases/download/v1.0/Schiaccianoci-trailer.mp4"><img src="docs/trailer.gif" width="300" alt="Trailer di Lo Schiaccianoci"></a><br>
-  <a href="https://github.com/Buon-Omba/SchiaccianociMatch3/releases/download/v1.0/Schiaccianoci-trailer.mp4">▶ Guarda il trailer con l'audio</a> · <a href="https://github.com/Buon-Omba/SchiaccianociMatch3/releases/latest">⬇ Scarica l'APK</a>
+  <a href="https://github.com/Buon-Omba/LoSchiaccianoci/releases/download/v1.0/Schiaccianoci-trailer.mp4"><img src="docs/trailer.gif" width="300" alt="Trailer di Lo Schiaccianoci"></a><br>
+  <a href="https://github.com/Buon-Omba/LoSchiaccianoci/releases/download/v1.0/Schiaccianoci-trailer.mp4">▶ Guarda il trailer con l'audio</a> · <a href="https://github.com/Buon-Omba/LoSchiaccianoci/releases/latest">⬇ Scarica l'APK</a>
 </p>
 <p align="center"><sub>Musica del trailer: Trepak dallo Schiaccianoci di Čajkovskij, U.S. Marine Corps Band (<a href="https://archive.org/details/TrepakFromTheNutcracker">pubblico dominio</a>).</sub></p>
 
