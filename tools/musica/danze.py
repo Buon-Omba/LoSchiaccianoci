@@ -59,10 +59,10 @@ def danza(nome):
         if k=='trepak': f*=1+.12*i/nb
         return bpm*f*(1.03 if n==6 and Z['t']<.2 and b%n<2 else 1)
     S=Brano(nome,tempo,tot); PP={}
-    G=dict(vl_sus=-3,vc_sus=-3,fl_sus=-8,fl_sta=-6,cl_sus=-8,cl_sta=-8,ob_vib=-8,ob_sta=-9,co_sus=-9,co_sta=-14,tr_sta=-8,tr_sus=-9,fg_sus=-7,fg_sta=-10,cel=-6,vl_spi=-4,vc_spi=-8,vl_piz=-11,va_piz=-13,vc_piz=-11,cb_piz=-8,cb_sus=-12,va_spi=-14,va_tre=-22,va_sus=-17,arpa=-9); PN=dict(vl=-.5,va=.2,vc=.4,cb=.55,fl=-.12,ob=.05,cl=.12,fg=.25,co=-.3,tr=.3,ce=-.2,ar=-.6)
+    G=dict(vl_sus=-3,vc_sus=-3,fl_sus=-8,fl_sta=-6,cl_sus=-8,cl_sta=-8,ob_vib=-8,ob_sta=-9,co_sus=-9,co_sta=-14,tr_sta=-8,tr_sus=-9,fg_sus=-7,fg_sta=-10,cel=-6,vl_spi=-4,vc_spi=-8,vl_piz=-7,va_piz=-8,vc_piz=-7,cb_piz=-5,cb_sus=-12,va_spi=-14,va_tre=-22,va_sus=-17,arpa=-9); PN=dict(vl=-.5,va=.2,vc=.4,cb=.55,fl=-.12,ob=.05,cl=.12,fg=.25,co=-.3,tr=.3,ce=-.2,ar=-.6)
     def parte(ruolo,s):
         kk=(ruolo,s)
-        if kk not in PP: PP[kk]=S.parte(ruolo+'_'+s,CEL if s=='cel' else s,G[s]+{'canto':0,'acc':-2,'basso':0,'pad':-8,'ornam':-5}[ruolo],PN[s[:2]],.6 if s[:2] in('fl','ob','cl','co','tr','fg') else .45,jit=.006)
+        if kk not in PP: PP[kk]=S.parte(ruolo+'_'+s,CEL if s=='cel' else s,G[s]+{'canto':0,'acc':3,'basso':3,'pad':-8,'ornam':-5}[ruolo],PN[s[:2]],.6 if s[:2] in('fl','ob','cl','co','tr','fg') else .45,jit=.006)
         return PP[kk]
     def canta(st,o,ph,v):
         terza=st.endswith('3'); ott=st.endswith('+'); s=st.rstrip('3+'); p=parte('canto' if not ott else 'ornam',s); lo,hi=RG[s]; hh=[pt(i) for bar in ph for *_,i in bar]; me=np.mean(hh); ce=(lo+hi)/2+(2 if s in('fl_sus','fl_sta') else 0); tr=12*round((ce-me)/12)

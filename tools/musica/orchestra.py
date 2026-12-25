@@ -58,7 +58,7 @@ def fata():
     # unita = ottavo; battuta = 4
     f=lambda b:142-(26 if b>=94 else 0)-(7 if b%16>=14 else 0)
     S=Brano('Fata_Confetto',f,98); ce=S.parte('celesta',CEL,0,.12,.38,jit=.005); cs=S.parte('celesta_sin',CEL,-5,.05,.38,jit=.005)
-    v1=S.parte('violini_pizz','vl_piz',-13,-.5,.45); va=S.parte('viole_pizz','va_piz',-13,.25,.45); vc=S.parte('celli_pizz','vc_piz',-11,.4,.45); cb=S.parte('bassi_pizz','cb_piz',-10,.55,.45); bc=S.parte('clarinetto_basso','cl_sus',-11,.3,.5); vs=S.parte('violini_arco','vl_sus',-22,-.45,.6)
+    v1=S.parte('violini_pizz','vl_piz',-8,-.5,.45); va=S.parte('viole_pizz','va_piz',-8,.25,.45); vc=S.parte('celli_pizz','vc_piz',-6,.4,.45); cb=S.parte('bassi_pizz','cb_piz',-5,.55,.45); bc=S.parte('clarinetto_basso','cl_sus',-11,.3,.5); vs=S.parte('violini_arco','vl_sus',-22,-.45,.6)
     G=[(None,1),('G6',.5),('E6',.5),('G6',1),('F#6',1),('D#6',1),('E6',1),('D6',.5),('D6',.5),('D6',1),('C#6',.5),('C#6',.5),('C#6',1),('C6',.5),('C6',.5),('C6',1),('B5',.5),('E6',.5),('C6',.5),('E6',.5),('B5',2)]
     H=[(None,1),('G5',.5),('E5',.5),('G5',1),('F#5',1),('C6',1),('B5',1),('G6',.5),('G6',.5),('G6',1),('F#6',.5),('F#6',.5),('F#6',1),('E6',.5),('E6',.5),('E6',1),('D#6',.5),('F#6',.5),('E6',.5),('F#6',.5),('D#6',2)]
     Em=('E2',['B3','E4','G4']); arm1=[Em,Em,Em,('D2',['B3','D4','G4']),('C#2',['A3','E4','G4']),('C2',['A3','E4','G4']),('B1',['B3','E4','G4']),('B1',['A3','D#4','F#4'])]
@@ -98,7 +98,7 @@ def valzer():
         if i in(19,35,51): base*=.86
         if i>=54: base*=.72
         return base*(1.05 if q<1 else .97 if q<2 else .99) # il secondo tempo arriva appena prima, alla viennese
-    S=Brano('Valzer_dei_Fiocchi',f,tot); v1=S.parte('violini','vl_sus',-6,-.5,.5,jit=.006); v8=S.parte('violini_ottava','vl_sus',-13,-.35,.5); vp=S.parte('violini2_pizz','vl_piz',-15,-.25,.45); va=S.parte('viole_pizz','va_piz',-14,.2,.45); vc=S.parte('celli','vc_sus',-8,.4,.5); cp=S.parte('celli_pizz','vc_piz',-13,.45,.45); cb=S.parte('bassi_pizz','cb_piz',-9,.6,.45)
+    S=Brano('Valzer_dei_Fiocchi',f,tot); v1=S.parte('violini','vl_sus',-6,-.5,.5,jit=.006); v8=S.parte('violini_ottava','vl_sus',-13,-.35,.5); vp=S.parte('violini2_pizz','vl_piz',-15,-.25,.45); va=S.parte('viole_pizz','va_piz',-9,.2,.45); vc=S.parte('celli','vc_sus',-8,.4,.5); cp=S.parte('celli_pizz','vc_piz',-8,.45,.45); cb=S.parte('bassi_pizz','cb_piz',-4,.6,.45)
     fl=S.parte('flauto','fl_sus',-13,-.12,.6); fs=S.parte('flauto_stacc','fl_sta',-13,-.12,.6); cl=S.parte('clarinetto','cl_sus',-14,.12,.6); ob=S.parte('oboe','ob_vib',-15,.05,.6); co=S.parte('corni','co_sus',-17,-.3,.75); ar=S.parte('arpa','arpa',-10,-.65,.5)
     for i,c in enumerate(form):
         b=i*3; ba,ch=acc[c]; v=70 if i>=36 else 62
