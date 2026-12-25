@@ -22,7 +22,7 @@ La rete serve solo a Gradle per scaricare gli strumenti di compilazione, mai al 
 
 ## Compilare senza PC
 
-Carica la cartella in un repository GitHub: il workflow `APK` produce il file nella scheda Actions, alla voce `schiaccianoci`.
+Le build si fanno in locale. Il workflow `APK` su GitHub parte solo a mano (scheda Actions → APK → Run workflow) e produce il file alla voce `schiaccianoci`.
 
 ## Verificare che non ci sia rete
 
