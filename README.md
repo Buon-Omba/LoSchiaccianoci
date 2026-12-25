@@ -51,3 +51,9 @@ Tutto il gioco è in `app/src/main/assets`: `engine.js` (regole), `levels.js` (g
 - `node tools/tune.js 300 > app/src/main/assets/tuned.js`: ricalcola mosse e stelle
 
 Font Grandstander: SIL OFL 1.1 (`LICENSE-font.txt`).
+
+## Licenza
+
+Il codice e i contenuti fatti per il gioco (script, testi, livelli, musiche originali e logo) sono sotto licenza **MIT** ([LICENSE](LICENSE)), © 2026 Buon-Omba. Chi li riusa, anche per venderli, deve lasciare l'avviso di copyright e il testo della licenza.
+
+Non sono coperti dalla MIT, e tengono la loro licenza, le immagini, i caratteri e i campioni musicali di altri elencati in Fonti (testi in `third_party` e in `app/src/main/assets/licenze`).

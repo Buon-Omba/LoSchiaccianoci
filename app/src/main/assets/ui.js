@@ -34,7 +34,8 @@ const starsHtml = n => `<div class="stars" aria-label="${n} stelle su 3">${[1, 2
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 function showMap() {
   G = null; $('#game').hidden = true; $('#map').hidden = false; hide();
-  const P = Levels.PER, eps = ((S.max - 1) / P | 0) + 2, SP = 82, EH = P * SP + 90, H = eps * EH + 60, w = $('#app').clientWidth;
+  const P = Levels.PER, eps = Math.max(300 / P, ((S.max - 1) / P | 0) + 2), // tutti i 300 livelli subito
+    SP = 82, EH = P * SP + 90, H = eps * EH + 60, w = $('#app').clientWidth;
   const pos = n => { const e = (n - 1) / P | 0, k = (n - 1) % P; return [w / 2 + Math.sin(n * .95) * w * .31, H - 60 - e * EH - 92 - k * SP]; };
   let h = '', path = '';
   for (let e = 0; e < eps; e++) {
