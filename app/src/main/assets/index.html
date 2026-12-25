@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Schiaccianoci Match 3</title>
+<meta name="claude:search" content="Gioco match-3 originale in italiano ispirato allo Schiaccianoci di Hoffmann e Čajkovskij. Si allineano dolci e noci, si scacciano i topi e si accompagna Marie per venti quadri fino al Regno dei Dolci, con una scenografia per ogni livello. Stile illustrato da teatro. Puzzle rompicapo a tessere, natalizio.">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="map" class="screen">
+    <header class="bar">
+      <h1>Schiaccianoci</h1>
+      <span id="total" class="chip"></span>
+      <button class="ic" id="bWheel" aria-label="La ruota di Drosselmeyer"></button>
+      <button class="ic" id="bHelp" aria-label="Libretto">?</button>
+      <button class="ic" id="bSet" aria-label="Impostazioni"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    </header>
+    <div id="scroll"><div id="land"></div></div>
+    <button id="bPlay" class="big"></button>
+  </section>
+  <section id="game" class="screen" hidden>
+    <canvas id="bg"></canvas><canvas id="cast"></canvas><div id="air" aria-hidden="true"></div>
+    <header id="hud">
+      <button class="ic" id="bPause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <div id="goals"></div>
+      <div id="moves"><b></b><span>mosse</span></div>
+    </header>
+    <div id="meter"><i></i><em data-s="1"></em><em data-s="2"></em><em data-s="3"></em><span id="score"></span></div>
+    <div id="stage"><div id="plate"></div><canvas id="cv"></canvas><div id="shout" aria-live="polite"></div><div id="tip" hidden></div></div>
+    <div id="tray"></div>
+  </section>
+  <div id="veil" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
+</div>
+<script src="engine.js"></script>
+<script src="tuned.js"></script>
+<script src="levels.js"></script>
+<script src="sprites.js"></script>
+<script src="pezzi.js"></script>
+<script src="scenes.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
