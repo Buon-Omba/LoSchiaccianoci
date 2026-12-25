@@ -14,6 +14,7 @@ Rispondi in italiano. L'utente usa una distro basata su Arch (CachyOS): dai i co
 Tutto il gioco è in `app/src/main/assets`, JS senza dipendenze né build:
 - `engine.js` regole (gira anche in Node); `levels.js` generatore; `tuned.js` bilanciamento di 300 livelli (generato)
 - `scenes.js` 20 quadri, 300 titoli, storia, fondali; `sprites.js` immagini (generato da `tools/sprites.py`); `art.js` pezzi e ostacoli
+- `mappa.js` le animazioni al tocco degli oggetti sulla mappa, una per oggetto
 - `sound.js` audio sintetizzato e limitatore; `ui.js` schermate, input, animazioni
 - `MainActivity.java`: WebView senza rete, tasto Indietro, vibrazione, lettura del volume di sistema
 

@@ -113,3 +113,5 @@ textarea{width:100%;height:84px;font:13px monospace;border:2.5px solid var(--lin
 
 #marchio{position:fixed;inset:0;z-index:99;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #marchio video{flex:none;width:170%;max-height:100%}
+
+.vivo{position:absolute;pointer-events:none;z-index:3}
